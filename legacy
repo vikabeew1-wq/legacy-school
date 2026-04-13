@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>LΞGACY — элитная школа за МКАДом</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0c12;
+            color: #ededed;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+        .header {
+            padding: 24px 0;
+            border-bottom: 1px solid #1e2432;
+            position: sticky;
+            top: 0;
+            background: #0a0c12;
+            z-index: 100;
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: #c2a15b;
+        }
+        .nav {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            color: #ededed;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav a:hover {
+            color: #c2a15b;
+        }
+        .btn {
+            background: #c2a15b;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+        .btn:hover {
+            background: #dbbf7a;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #c2a15b;
+            color: #c2a15b;
+        }
+        .btn-outline:hover {
+            background: #c2a15b;
+            color: #0a0c12;
+        }
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #0a0c12 0%, #141824 100%);
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-text h2 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+        .hero-text .gold {
+            color: #c2a15b;
+        }
+        .hero-text p {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 32px;
+        }
+        .stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 32px;
+        }
+        .stat h3 {
+            font-size: 36px;
+            color: #c2a15b;
+        }
+        .stat p {
+            font-size: 14px;
+            color: #888;
+        }
+        .hero-image {
+            flex: 0.8;
+            background: #0f121b;
+            border-radius: 32px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid #1e2432;
+        }
+        .hero-emoji {
+            font-size: 80px;
+            margin-bottom: 16px;
+        }
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid #1e2432;
+        }
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .section-sub {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 48px;
+        }
+        .schedule-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .schedule-row {
+            background: #0f121b;
+            border-radius: 20px;
+            padding: 20px 24px;
+            display: grid;
+            grid-template-columns: 100px 1fr 160px;
+            align-items: center;
+            border-left: 3px solid #c2a15b;
+        }
+        .schedule-shift {
+            font-weight: 700;
+        }
+        .schedule-time {
+            color: #ccc;
+        }
+        .schedule-online {
+            font-size: 13px;
+            color: #c2a15b;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .feature-card {
+            background: #0f121b;
+            border-radius: 28px;
+            padding: 28px;
+            border: 1px solid #1e2432;
+            transition: 0.2s;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: #c2a15b;
+        }
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .feature-card p {
+            font-size: 14px;
+            color: #aaa;
+            line-height: 1.5;
+        }
+        .parking-show {
+            background: linear-gradient(135deg, #1a1f2e, #0a0c12);
+            border-radius: 40px;
+            padding: 48px;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .parking-text h2 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+        .parking-text p {
+            color: #aaa;
+        }
+        .parking-emoji {
+            font-size: 80px;
+        }
+        .queue {
+            background: #0f121b;
+            border-radius: 28px;
+            padding: 48px;
+            text-align: center;
+            border: 1px solid #c2a15b;
+        }
+        .queue h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+        .queue-number {
+            font-size: 64px;
+            font-weight: 800;
+            color: #c2a15b;
+            margin: 16px 0;
+        }
+        .apply-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .apply-form input,
+        .apply-form select {
+            width: 100%;
+            padding: 14px 20px;
+            background: #05070c;
+            border: 1px solid #2a2f3f;
+            border-radius: 60px;
+            color: white;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+        .apply-form input:focus,
+        .apply-form select:focus {
+            outline: none;
+            border-color: #c2a15b;
+        }
+        .apply-form button {
+            width: 100%;
+        }
+        .form-message {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .footer {
+            padding: 48px 0;
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+        }
+        .footer p {
+            margin-bottom: 8px;
+        }
+        @media (max-width: 800px) {
+            .container { padding: 0 20px; }
+            .hero-text h2 { font-size: 36px; }
+            .schedule-row { grid-template-columns: 1fr; gap: 8px; text-align: center; }
+            .section-title { font-size: 32px; }
+            .stats { justify-content: center; }
+            .hero-grid { text-align: center; justify-content: center; }
+            .parking-show { text-align: center; justify-content: center; }
+        }
+        @media (max-width: 500px) {
+            .header-inner { flex-direction: column; }
+            .nav { justify-content: center; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo"><h1>LΞGACY <span>school</span></h1></div>
+        <div class="nav">
+            <a href="#schedule">5 смен</a>
+            <a href="#features">возможности</a>
+            <a href="#parking">парковка</a>
+            <a href="#apply">поступить</a>
+        </div>
+        <button class="btn btn-outline" id="openAppBtn">Войти в приложение</button>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h2>Школа, где время <span class="gold">выбирают родители</span></h2>
+                <p>5 смен. 1–11 классы в каждой. Онлайн-блоки. Своя экосистема: дневник, мессенджер, маркетплейс, киберспорт. За МКАДом.</p>
+                <button class="btn" id="applyBtn">Подать заявку</button>
+                <div class="stats">
+                    <div class="stat"><h3>2 000</h3><p>учеников</p></div>
+                    <div class="stat"><h3>5</h3><p>смен</p></div>
+                    <div class="stat"><h3>10 000</h3><p>максимум</p></div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-emoji">🏛️</div>
+                <p>подземная парковка > школы</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="schedule">
+        <div class="container">
+            <h2 class="section-title">Расписание 5 смен</h2>
+            <div class="section-sub">Каждая смена — полный спектр предметов для 1–11 классов. Уборка профессиональная, без перерывов.</div>
+            <div class="schedule-grid">
+                <div class="schedule-row"><span class="schedule-shift">1 смена</span><span class="schedule-time">08:30 – 11:30 (очно)</span><span class="schedule-online">онлайн 11:30–12:30</span></div>
+                <div class="schedule-row"><span class="schedule-shift">2 смена</span><span class="schedule-time">11:30 – 14:30 (очно)</span><span class="schedule-online">онлайн 10:30–11:30 / 14:30–15:30</span></div>
+                <div class="schedule-row"><span class="schedule-shift">3 смена</span><span class="schedule-time">14:30 – 17:30 (очно)</span><span class="schedule-online">онлайн 13:30–14:30 / 17:30–18:30</span></div>
+                <div class="schedule-row"><span class="schedule-shift">4 смена</span><span class="schedule-time">17:30 – 20:00 (очно)</span><span class="schedule-online">онлайн 16:30–17:30 / 20:00–21:00</span></div>
+                <div class="schedule-row"><span class="schedule-shift">5 смена</span><span class="schedule-time">20:00 – 22:30 (очно)</span><span class="schedule-online">онлайн 19:30–20:00 / 22:30–23:30</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="features">
+        <div class="container">
+            <h2 class="section-title">Цифровая экосистема</h2>
+            <div class="section-sub">Всё своё, ничего чужого</div>
+            <div class="features">
+                <div class="feature-card"><div class="feature-icon">📓</div><h3>Электронный дневник</h3><p>Оценки, ДЗ, расписание, онлайн-блоки</p></div>
+                <div class="feature-card"><div class="feature-icon">💬</div><h3>Мессенджер LΞGACY Talk</h3><p>Чат с учителями, родителями, парковкой</p></div>
+                <div class="feature-card"><div class="feature-icon">🎥</div><h3>Видеоплатформа LΞGACY Meet</h3><p>Свой Zoom с записью уроков</p></div>
+                <div class="feature-card"><div class="feature-icon">👨‍👩‍👧</div><h3>Родительский контроль</h3><p>Гео-периметр, тень экрана, ИИ-отчёты</p></div>
+                <div class="feature-card"><div class="feature-icon">📱</div><h3>Соцсеть LΞGACY Space</h3><p>Посты, челленджи, анонимные вопросы</p></div>
+                <div class="feature-card"><div class="feature-icon">🛒</div><h3>Маркетплейс + аукцион</h3><p>Продажа ответов, репетиторство, обедов, цветов</p></div>
+                <div class="feature-card"><div class="feature-icon">🎮</div><h3>Киберспорт LΞGACY Arena</h3><p>Турниры между сменами, ставки LEGACY Coin</p></div>
+                <div class="feature-card"><div class="feature-icon">💰</div><h3>LEGACY Coin</h3><p>Внутренняя валюта, зарабатывай и трать</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="parking">
+        <div class="container parking-show">
+            <div class="parking-text"><h2>🅿️ Подземная парковка</h2><p>5 уровней, больше объёма школы. Отдельные въезды для каждой смены. Камеры, зарядки для электромобилей, лаунж для водителей.</p></div>
+            <div class="parking-emoji">🚗</div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container queue">
+            <h3>🔥 Очередь на поступление</h3>
+            <div class="queue-number">3 042</div>
+            <p>заявок на сайте. Места ограничены. Решение за 24 часа.</p>
+            <button class="btn" id="queueBtn">Оставить заявку</button>
+        </div>
+    </section>
+
+    <section class="section" id="apply">
+        <div class="container">
+            <h2 class="section-title">Поступить в LΞGACY</h2>
+            <div class="section-sub">Заполните форму — с вами свяжется приёмная комиссия</div>
+            <form id="applicationForm" class="apply-form">
+                <input type="text" id="parentName" placeholder="ФИО родителя" required>
+                <input type="tel" id="phone" placeholder="Телефон" required>
+                <input type="email" id="email" placeholder="Email">
+                <select id="shiftSelect">
+                    <option>1 смена</option><option>2 смена</option><option>3 смена</option><option>4 смена</option><option>5 смена</option>
+                </select>
+                <button type="submit" class="btn">Отправить заявку</button>
+            </form>
+            <div id="formMessage" class="form-message"></div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>LΞGACY SCHOOL — за МКАДом, Рублёво-Архангельское направление</p>
+        <p>© 2026 — частная школа с собственной цифровой экосистемой</p>
+    </div>
+</footer>
+
+<script>
+    // ========== ТВОИ ДАННЫЕ (уже вставлены) ==========
+    const BOT_TOKEN = '8035686700:AAHvKFWDez0ds0J5clmgCFtyMphD_mrzmDk';
+    const CHAT_ID = '7875822044';
+    // ==================================================
+
+    const form = document.getElementById('applicationForm');
+    const msgDiv = document.getElementById('formMessage');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById('parentName').value;
+        const phone = document.getElementById('phone').value;
+        const email = document.getElementById('email').value;
+        const shift = document.getElementById('shiftSelect').value;
+
+        const text = `📌 НОВАЯ ЗАЯВКА В LΞGACY\n\n👤 ФИО: ${name}\n📞 Телефон: ${phone}\n📧 Email: ${email}\n🕒 Смена: ${shift}`;
+
+        msgDiv.innerHTML = '⏳ Отправка...';
+        msgDiv.style.color = '#c2a15b';
+
+        try {
+            const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: CHAT_ID, text: text })
+            });
+            
+            if (response.ok) {
+                msgDiv.innerHTML = '✅ Заявка отправлена! Мы свяжемся с вами в течение 24 часов.';
+                msgDiv.style.color = '#2ecc71';
+                form.reset();
+            } else {
+                throw new Error('Ошибка Telegram');
+            }
+        } catch (error) {
+            msgDiv.innerHTML = '❌ Ошибка отправки. Попробуйте позже или напишите нам в Telegram.';
+            msgDiv.style.color = '#e74c3c';
+        }
+
+        setTimeout(() => {
+            if (msgDiv.innerHTML.includes('✅')) msgDiv.innerHTML = '';
+        }, 5000);
+    });
+
+    document.getElementById('applyBtn')?.addEventListener('click', () => {
+        document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('queueBtn')?.addEventListener('click', () => {
+        document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.getElementById('openAppBtn')?.addEventListener('click', () => {
+        alert('Скачайте приложение LΞGACY из группы в MAX (APK для Android, TestFlight для iOS)');
+    });
+</script>
+</body>
+</html>
